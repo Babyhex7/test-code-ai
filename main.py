@@ -1,6 +1,6 @@
 """FILE: main.py - PINTU MASUK CLI.
 Perintah: ask (tanya), eval (ukur 2 model x 3 run), ingest-chat (chat -> usulan), proposals (lihat usulan),
-approve/reject (keputusan manusia), serve (web UI). Contoh: python main.py ask "Free trial berapa menit?" --model murah
+approve/reject (keputusan manusia), reset (kembalikan demo ke awal), serve (web UI). Contoh: python main.py ask "Free trial berapa menit?" --model murah
 """
 import argparse
 import json
@@ -20,6 +20,7 @@ def main():
     sub.add_parser("proposals")
     for n in ("approve", "reject"):
         p = sub.add_parser(n); p.add_argument("id"); p.add_argument("--by", default="manusia")
+    sub.add_parser("reset")
     sub.add_parser("serve")
     x = ap.parse_args()
     cfg = llm.load_config() if x.cmd in ("ask", "ingest-chat") else None
@@ -34,6 +35,8 @@ def main():
         show(update.load_proposals())
     elif x.cmd in ("approve", "reject"):
         print(json.dumps(getattr(update, x.cmd)(x.id, x.by), ensure_ascii=False, indent=1))
+    elif x.cmd == "reset":
+        update.reset(); print("Reset selesai: usulan dihapus, aturan kembali ke versi awal.")
     elif x.cmd == "serve":
         from web.app import serve
         serve()

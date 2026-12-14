@@ -54,6 +54,13 @@ class U(unittest.TestCase):
         with self.assertRaises(SystemExit):
             update.approve("U1", "bagas")
 
+    def test_reset_restores_original(self):
+        update.approve("U1", "bagas"); update.approve("U2", "bagas")
+        self.assertNotEqual(rules.file_hash(), self.h0)
+        update.reset()
+        self.assertEqual(rules.file_hash(), self.h0)
+        self.assertEqual(update.load_proposals()["proposals"], [])
+
     def test_reject_no_change(self):
         update.reject("U2", "bagas")
         self.assertEqual(rules.file_hash(), self.h0)

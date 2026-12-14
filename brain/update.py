@@ -119,3 +119,13 @@ def reject(pid, by):
     p.update(status="rejected", approved_by=by)
     save_proposals(store)
     return p
+
+
+# Kembalikan demo ke awal: hapus semua usulan dan kembalikan aturan ke versi awal (status active).
+def reset():
+    save_proposals({"proposals": [], "ignored": [], "rejected_by_validator": []})
+    rl = rules.load()
+    for r in rl:
+        r["versions"] = r["versions"][:1]
+        r["status"] = "active"
+    rules.save(rl)

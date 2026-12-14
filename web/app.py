@@ -37,6 +37,9 @@ class H(BaseHTTPRequestHandler):
                 self._send(askmod.ask(b["question"], llm.get_model(cfg, b.get("model", "murah")), cfg, b.get("as_of") or None))
             elif self.path == "/api/ingest":
                 self._send(update.ingest("data/chat_2026-12-12.txt", llm.get_model(cfg, b.get("model", "kuat")), cfg))
+            elif self.path == "/api/reset":
+                update.reset()
+                self._send({"ok": True})
             elif self.path.startswith("/api/proposals/"):
                 _, _, _, pid, act = self.path.split("/")
                 if act not in ("approve", "reject"):

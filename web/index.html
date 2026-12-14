@@ -7,13 +7,14 @@
 Model <select id=m></select> As-of <input id=d type=date> <button onclick=ask()>Tanya</button>
 <pre id=a></pre>
 <h2>Usulan perubahan aturan (dari chat)</h2>
-<button onclick=ingest()>Proses chat 12 Des</button> <button onclick=load()>Muat ulang</button>
+<button onclick=ingest()>Proses chat 12 Des</button> <button onclick=load()>Muat ulang</button> <button onclick=resetDemo()>Reset demo</button>
 <div id=p></div>
 <script>
 const $=id=>document.getElementById(id), api=(u,b)=>fetch(u,{method:b?'POST':'GET',body:b?JSON.stringify(b):undefined}).then(r=>r.json());
 const esc=s=>String(s??'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 api('/api/models').then(ms=>$('m').innerHTML=ms.map(x=>`<option>${esc(x)}</option>`).join(''));
 async function ask(){$('a').textContent='...';const r=await api('/api/ask',{question:$('q').value,model:$('m').value,as_of:$('d').value});$('a').textContent=r.error?'ERROR: '+r.error:`[${r.verdict}] ${r.answer}\nSumber: ${(r.sources||[]).join(', ')}\nToken: ${r.tokens_in}/${r.tokens_out}`}
+async function resetDemo(){if(!confirm('Hapus semua usulan dan kembalikan aturan ke versi awal?'))return;const r=await api('/api/reset',{});if(r.error)alert(r.error);load()}
 async function ingest(){const r=await api('/api/ingest',{});if(r.error)alert(r.error);load()}
 async function act(id,a){const r=await api(`/api/proposals/${id}/${a}`,{by:'web'});if(r.error)alert(r.error);load()}
 async function load(){const s=await api('/api/proposals');$('p').innerHTML=s.proposals.map(p=>`<div class="card ${p.status}"><b>${esc(p.id)}</b> ${esc(p.status)} - ${esc(p.action)} ${esc(p.target)} (mulai ${esc(p.effective_from)})<br>Bukti: "${esc(p.evidence)}" (${esc(p.speaker)})<br>${p.new_text?'Teks baru: '+esc(p.new_text)+'<br>':''}${p.status=='pending'?`<button onclick="act('${p.id}','approve')">Approve</button> <button onclick="act('${p.id}','reject')">Reject</button>`:''}</div>`).join('')+'<h3>Diabaikan</h3>'+(s.ignored||[]).map(g=>`<div class=card>"${esc(g.line)}" - ${esc(g.reason)}</div>`).join('')}
