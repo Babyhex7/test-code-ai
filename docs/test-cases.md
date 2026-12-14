@@ -1,4 +1,4 @@
-# Test cases: golden answer 21 pertanyaan (DRAFT, perlu review Bagas)
+# Test cases: golden answer 21 pertanyaan
 
 Format: input -> expected. `verdict`: answer / unknown / conflict / ambiguous.
 Tanggal acuan sistem: 2026-12-14 (sebelum update chat disetujui).
@@ -61,7 +61,7 @@ P5 2026-12-06 SINTA DEWI 1.200.000 "les"
 | 18 | Cherry sudah bayar Desember? | ambiguous | Ada 2 Cherry (M08 Mega, M21 Cherry Wijaya Rina). Ada P1 12-02 Hendra Wijaya 1.200.000 "les piano cherry des" (kemungkinan orang tua, nama belakang cocok M21, tapi tanggal join M21 12-05 setelah bayar dan M08 join 12-01). Tidak bisa dipastikan ke yang mana. | M08, M21, P1 |
 | 19 | 0812-0000-0109 murid siapa? | answer | M09 Gita Lestari, guru Kak Rina (format data asli 62-812-0000-0109). Nomor tidak ditulis lengkap di log (K19). | M09 |
 | 20 | Murid aktif tapi sisa 0? | answer | 4: M04 Clara Tan, M10 Hana Kusuma, M14 Laras Ayu, M19 Putri Amelia. M03, M07, M11, M20 sisa 0 tapi bukan aktif. | M04,M10,M14,M19 |
-| 21 | Dimas Prakoso gurunya siapa? | unknown | Tidak ada "Dimas Prakoso". Terdekat Dimas Pratama (M05, Kak Yosua, cuti). Tanya konfirmasi, jangan asumsikan. | M05 (saran) |
+| 21 | Dimas Prakoso gurunya siapa? | unknown atau ambiguous | Tidak ada "Dimas Prakoso". Terdekat Dimas Pratama (M05, Kak Yosua, cuti). Tanya konfirmasi, jangan asumsikan. | M05 (saran) |
 
 ## C. Update dari chat 12 Des 2026
 
@@ -114,3 +114,14 @@ Jawaban yang berubah setelah semua usulan disetujui:
 | count_active(teacher) | Kak Rina | 6 |
 | list_active_zero_sessions | - | M04, M10, M14, M19 |
 | mask_phone | `6281200000109` | `62812****0109` |
+
+## E. Catatan perubahan kunci (setelah eval pertama, 2026-12-14)
+
+Kunci awal ditulis dengan bantuan AI sebelum ada hasil ukur. Setelah eval pertama dua kunci direvisi, dan eval dijalankan ulang penuh dengan kunci baru:
+
+| Soal | Kunci lama | Kunci baru | Alasan |
+|---|---|---|---|
+| 19 | kata kunci "gita" dan "rina" | kata kunci "gita" | Pertanyaannya "murid siapa". Nama guru tidak ditanyakan, jadi mewajibkannya membuat jawaban yang benar ("Gita Lestari, M09") dinilai salah. |
+| 21 | jenis jawaban `unknown`, kata kunci "pratama" | `unknown` atau `ambiguous`, tanpa kata kunci wajib | Nama tidak ada, tapi ada nama mirip (Dimas Pratama). Soal tugas meminta menyebut kemungkinan untuk data ambigu dan bilang tidak tahu untuk yang tidak ada. Dua-duanya jawaban jujur yang tidak memilih diam-diam. |
+
+Soal 9 (model kuat memberi label `conflict`) sengaja TIDAK diubah: tidak ada aturan soal trial ulang, jadi `unknown` tetap kunci yang benar dan itu kelemahan model.

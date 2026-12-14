@@ -71,6 +71,12 @@ class G(unittest.TestCase):
         self.assertFalse(grade(self.Q, {"verdict": "answer", "answer": "25 menit", "sources": ["K06"]})[0])
         self.assertFalse(grade(self.Q, {"verdict": "answer", "answer": "20 menit", "sources": ["K06", "K09"]})[0])
 
+    def test_grade_verdict_list(self):
+        q = {"verdict": ["unknown", "ambiguous"], "sources": [], "facts": [], "forbidden": []}
+        for v in ("unknown", "ambiguous"):
+            self.assertTrue(grade(q, {"verdict": v, "answer": "x", "sources": []})[0])
+        self.assertFalse(grade(q, {"verdict": "answer", "answer": "x", "sources": []})[0])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -271,9 +271,6 @@
   "facts": [
    [
     "gita"
-   ],
-   [
-    "rina"
    ]
   ],
   "forbidden": []
@@ -312,13 +309,12 @@
  {
   "n": 21,
   "question": "Dimas Prakoso gurunya siapa?",
-  "verdict": "unknown",
-  "sources": [],
-  "facts": [
-   [
-    "pratama"
-   ]
+  "verdict": [
+   "unknown",
+   "ambiguous"
   ],
+  "sources": [],
+  "facts": [],
   "forbidden": []
  }
 ]

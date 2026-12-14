@@ -17,7 +17,7 @@ def grade(q, res):
     text = (res.get("answer") or "").lower()
     cited = set(res.get("sources") or [])
     checks = {
-        "verdict": res.get("verdict") == q["verdict"],
+        "verdict": res.get("verdict") in (q["verdict"] if isinstance(q["verdict"], list) else [q["verdict"]]),
         "sources": set(q["sources"]) <= cited,
         "facts": all(any(alt in text for alt in group) for group in q["facts"]),
         "forbidden": not (set(q["forbidden"]) & cited),
@@ -83,6 +83,9 @@ def write_reports(table, records, questions_path="data/questions.json", out_dir=
         rs = by[(n, mo)]
         return ", ".join("Benar" if rs[i]["ok"] else "Salah" for i in sorted(rs)) + f" ({sum(rs[i]['ok'] for i in rs)} dari {len(rs)})"
 
+    def kv(v):
+        return " atau ".join(v) if isinstance(v, list) else v
+
     def reason(r):
         return "; ".join(WHY[k] for k, v in r["checks"].items() if not v)
 
@@ -92,7 +95,7 @@ def write_reports(table, records, questions_path="data/questions.json", out_dir=
         why = [f"{m} run {i}: {reason(r)} (model menjawab '{r['res']['verdict']}')"
                for m in models for i, r in sorted(by[(n, m)].items()) if not r["ok"]]
         txt = q["question"] if len(q["question"]) < 50 else q["question"][:47] + "..."
-        ring.append(f"| {n} | {txt} | {q['verdict']} | " + " | ".join(verdict_cell(n, m) for m in models)
+        ring.append(f"| {n} | {txt} | {kv(q['verdict'])} | " + " | ".join(verdict_cell(n, m) for m in models)
                     + f" | {'<br>'.join(why) or '-'} |")
     guide = """
 ## Cara membaca
@@ -113,7 +116,7 @@ def write_reports(table, records, questions_path="data/questions.json", out_dir=
     full = ["# Jawaban lengkap setiap model\n", "Isi persis jawaban tiap model untuk tiap soal dan tiap run, dengan hasil penilaiannya.\n"]
     for n, q in qs.items():
         full.append(f"\n## Soal {n}: {q['question']}\n")
-        full.append(f"Kunci: jenis jawaban `{q['verdict']}`; sumber wajib {q['sources'] or 'tidak ada'}; "
+        full.append(f"Kunci: jenis jawaban `{kv(q['verdict'])}`; sumber wajib {q['sources'] or 'tidak ada'}; "
                     f"kata kunci {[' atau '.join(g) for g in q['facts']] or 'tidak ada'}; sumber terlarang {q['forbidden'] or 'tidak ada'}.\n")
         for m in models:
             for i, r in sorted(by[(n, m)].items()):

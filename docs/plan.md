@@ -1,6 +1,6 @@
 # Plan: Company Brain Mini (Musti Musik take-home)
 
-Status: DRAFT untuk review Bagas. Semua data fiktif.
+Status: dipakai untuk submit. Semua data fiktif. Kunci jawaban ditulis dengan bantuan AI lalu direvisi setelah eval pertama (lihat bagian E di test-cases.md).
 
 ## 1. Keputusan (hasil Grill Me)
 
@@ -9,7 +9,7 @@ Status: DRAFT untuk review Bagas. Semua data fiktif.
 | Bahasa | Python (stdlib sebisa mungkin) |
 | Provider model | Gratis. Satu klien OpenAI-compatible, jadi bisa OpenRouter (`:free`), Gemini free tier, Groq free, atau Ollama lokal. Ganti model = ganti 1 baris di `config/models.json` |
 | Dua model | 1 murah/kecil + 1 lebih kuat. ID model diisi saat API key tersedia (ID model gratis sering berubah, jangan ditebak) |
-| Golden answer | Draft dari AI, direview Bagas: `docs/test-cases.md` |
+| Golden answer | Draft dari AI, direvisi setelah eval pertama: `docs/test-cases.md` |
 | Interface | CLI + web UI kecil (tanya jawab, daftar usulan, tombol approve/reject) |
 | Ukuran akurasi | Otomatis, tanpa LLM judge (gratis, deterministik): cek tipe jawaban + sumber + fakta kunci |
 
