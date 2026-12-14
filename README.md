@@ -65,11 +65,22 @@ Akibatnya model kecil pun cukup, input token jauh lebih kecil, dan kesalahan hit
 
 ## Hasil
 
-STATUS: BELUM DIJALANKAN. Saat kode ini dibuat tidak ada API key/Ollama di mesin, jadi 3 run x 2 model belum bisa diukur. Setelah `python main.py eval`, tempel isi `results/results.md` di sini.
+21 pertanyaan x 3 run x 2 model, lewat OpenRouter, tanggal acuan 2026-12-14. Dijalankan dengan `python main.py eval`.
 
-| Model | Run 1 | Run 2 | Run 3 | Biaya/1.000 soal |
+| Model | Run 1 | Run 2 | Run 3 | Biaya per 1.000 pertanyaan |
 |---|---|---|---|---|
-| (isi setelah eval) | | | | |
+| murah: openai/gpt-oss-20b | 71% (15/21) | 81% (17/21) | 81% (17/21) | Rp1.714 |
+| kuat: anthropic/claude-haiku-5.5 | 100% (21/21) | 95% (20/21) | 90% (19/21) | Rp8.942 |
+
+Kurs Rp16.500 per USD; biaya dihitung dari rata-rata token (murah 2.056 masuk / 325 keluar, kuat 3.871 / 310) x harga per 1 juta token di `config/models.json`. Total biaya seluruh eval sekitar Rp700.
+
+Detail per soal (Benar/Salah per run beserta alasannya): [results/results.md](results/results.md). Isi persis tiap jawaban model: [results/jawaban-lengkap.md](results/jawaban-lengkap.md). Catatan mentah: `results/runs.jsonl`.
+
+Yang terbaca dari hasil:
+- Model murah paling sering salah di soal berbasis data murid dan pembayaran (soal 15, 18, 19, 20) dan jawabannya berubah-ubah antar run (71% sampai 81%). Model kuat lebih stabil.
+- Kesalahan umum model kuat adalah label jenis jawaban, mis. soal 9 (tidak ada aturan, tetapi diberi label `conflict`).
+- Beberapa "Salah" adalah jawaban yang isinya benar tapi tidak mengandung kata kunci (soal 2, "dua kata"). Penilaiannya berbasis kata, bukan makna.
+- Kunci soal 19 dan 21 direvisi setelah eval pertama, alasannya di `docs/test-cases.md` bagian E. Angka di atas dari eval ulang penuh dengan kunci revisi.
 
 ## Batasan yang diketahui
 

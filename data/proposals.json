@@ -4,55 +4,58 @@
    "id": "U1",
    "status": "pending",
    "source": "data/chat_2026-12-12.txt",
-   "action": "hold",
-   "target": "K09",
-   "new_text": null,
-   "effective_from": null,
-   "evidence": "Catatan rapat marketing kemarin belum final, abaikan dulu",
-   "speaker": "Head Sales",
-   "reason": "Keputusan rapat marketing belum final sehingga aturan K09 tidak dipakai dulu"
-  },
-  {
-   "id": "U2",
-   "status": "pending",
-   "source": "data/chat_2026-12-12.txt",
    "action": "edit",
    "target": "K06",
    "new_text": "Free trial berlangsung 25 menit. Jangan tawarkan diskon atau paket di luar daftar harga. One on one 5 menit dengan admin sebelum trial tidak dipakai lagi.",
    "effective_from": "2026-12-15",
    "evidence": "Satu lagi, mulai 15 Des free trial jadi 25 menit ya, 20 menit kepotong terus. Tolong SOP-nya diupdate",
    "speaker": "Head Sales",
-   "reason": "Durasi free trial diubah dari 20 menit menjadi 25 menit"
+   "reason": "Head Sales menginstruksikan durasi free trial diubah dari 20 menit menjadi 25 menit mulai 15 Desember dan meminta SOP diperbarui. Bagian lain K06 dipertahankan."
+  },
+  {
+   "id": "U2",
+   "status": "pending",
+   "source": "data/chat_2026-12-12.txt",
+   "action": "hold",
+   "target": "K09",
+   "effective_from": null,
+   "evidence": "Catatan rapat marketing kemarin belum final, abaikan dulu",
+   "speaker": "Head Sales",
+   "reason": "Head Sales menginstruksikan catatan rapat Marketing (K09) diabaikan dulu karena belum final. Aturan ditahan sampai ada keputusan lanjutan."
   }
  ],
  "ignored": [
   {
-   "line": "pagi gais, link meet kelas jam 4 udah aku kirim ya",
-   "reason": "Obrolan/informasi rutin"
+   "line": "09.02 Admin A: pagi gais, link meet kelas jam 4 udah aku kirim ya",
+   "reason": "Obrolan operasional, bukan keputusan yang mengubah aturan."
   },
   {
-   "line": "oke makasih",
-   "reason": "Obrolan/respons biasa"
+   "line": "09.05 Head Sales: oke makasih",
+   "reason": "Konfirmasi/ucapan terima kasih, bukan keputusan."
   },
   {
-   "line": "kak, murid yg budget 700an jadinya boleh free trial ga sih? bingung aku",
-   "reason": "Pertanyaan"
+   "line": "09.40 Admin B: kak, murid yg budget 700an jadinya boleh free trial ga sih? bingung aku",
+   "reason": "Pertanyaan dari admin, bukan keputusan."
   },
   {
-   "line": "siap kak",
-   "reason": "Konfirmasi"
+   "line": "09.52 Head Sales: Boleh, ikut SOP trial aja: asal kuis grading + video udah masuk.",
+   "reason": "Penegasan aturan yang sudah ada di K08 (600–799 rb boleh trial dengan kuis dan video), tidak mengubah aturan."
   },
   {
-   "line": "gimana kalau trial hari minggu ditiadakan aja?",
-   "reason": "Usulan/pertanyaan yang belum disetujui"
+   "line": "10.12 Admin A: siap kak",
+   "reason": "Konfirmasi, bukan keputusan."
   },
   {
-   "line": "nanti dibahas di weekly",
-   "reason": "Usulan yang ditunda pembahasannya"
+   "line": "10.30 Admin B: gimana kalau trial hari minggu ditiadakan aja?",
+   "reason": "Usulan yang diajukan sebagai pertanyaan, belum menjadi keputusan."
   },
   {
-   "line": "ada yang liat charger aku?",
-   "reason": "Obrolan di luar pembahasan SOP/aturan"
+   "line": "10.31 Head Sales: nanti dibahas di weekly",
+   "reason": "Usul ditunda untuk dibahas nanti, belum ada keputusan."
+  },
+  {
+   "line": "11.00 Admin A: ada yang liat charger aku?",
+   "reason": "Obrolan pribadi, tidak relevan dengan aturan."
   }
  ],
  "rejected_by_validator": []
