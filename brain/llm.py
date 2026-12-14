@@ -9,8 +9,26 @@ import urllib.error
 import urllib.request
 
 
+# Muat file .env sederhana (tanpa dependency) ke os.environ jika ada.
+def _load_dotenv(path=".env"):
+    if not os.path.isfile(path):
+        return
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            s = line.strip()
+            if not s or s.startswith("#") or "=" not in s:
+                continue
+            if s.startswith("export "):
+                s = s[7:].strip()
+            k, v = s.split("=", 1)
+            k, v = k.strip(), v.strip().strip("\"'")
+            if k:
+                os.environ.setdefault(k, v)
+
+
 # Baca config/models.json.
 def load_config(path="config/models.json"):
+    _load_dotenv()
     with open(path, encoding="utf-8") as f:
         return json.load(f)
 
