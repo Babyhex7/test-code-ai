@@ -1,0 +1,324 @@
+[
+ {
+  "n": 1,
+  "question": "Aku mau bikin event trial di kalender dulu, datanya nyusul. Boleh?",
+  "verdict": "answer",
+  "sources": [
+   "K01"
+  ],
+  "facts": [
+   [
+    "tidak"
+   ],
+   [
+    "data murid"
+   ]
+  ],
+  "forbidden": []
+ },
+ {
+  "n": 2,
+  "question": "Calon murid cuma ngasih nama \"Cherry\". Nulisnya gimana?",
+  "verdict": "answer",
+  "sources": [
+   "K02"
+  ],
+  "facts": [
+   [
+    "2 kata",
+    "dua kata"
+   ],
+   [
+    "orang tua"
+   ]
+  ],
+  "forbidden": []
+ },
+ {
+  "n": 3,
+  "question": "Guru minta jam kelasnya dimajuin. Cukup aku ubah di dashboard?",
+  "verdict": "answer",
+  "sources": [
+   "K03"
+  ],
+  "facts": [
+   [
+    "tidak"
+   ],
+   [
+    "google calendar"
+   ]
+  ],
+  "forbidden": []
+ },
+ {
+  "n": 4,
+  "question": "Free trial berapa menit?",
+  "verdict": "answer",
+  "sources": [
+   "K06"
+  ],
+  "facts": [
+   [
+    "20"
+   ]
+  ],
+  "forbidden": []
+ },
+ {
+  "n": 5,
+  "question": "Sebelum trial, aku perlu one on one 5 menit dulu sama calon muridnya?",
+  "verdict": "conflict",
+  "sources": [
+   "K05",
+   "K06"
+  ],
+  "facts": [],
+  "forbidden": []
+ },
+ {
+  "n": 6,
+  "question": "Calon murid budgetnya 700 rb per bulan. Boleh free trial?",
+  "verdict": "conflict",
+  "sources": [
+   "K08",
+   "K09"
+  ],
+  "facts": [],
+  "forbidden": []
+ },
+ {
+  "n": 7,
+  "question": "Trial berbayar besok, payment-nya belum aku input. Ngaruh apa?",
+  "verdict": "answer",
+  "sources": [
+   "K07"
+  ],
+  "facts": [
+   [
+    "terbentuk"
+   ]
+  ],
+  "forbidden": []
+ },
+ {
+  "n": 8,
+  "question": "Di web kurikulum grade calon murid tertulis \"Grade ?\". Artinya apa?",
+  "verdict": "answer",
+  "sources": [
+   "K11"
+  ],
+  "facts": [
+   [
+    "kuis"
+   ],
+   [
+    "tersambung"
+   ]
+  ],
+  "forbidden": []
+ },
+ {
+  "n": 9,
+  "question": "Orang yang dulu udah free trial minta free trial lagi. Boleh?",
+  "verdict": "unknown",
+  "sources": [],
+  "facts": [],
+  "forbidden": []
+ },
+ {
+  "n": 10,
+  "question": "Kok tugas yang aku tulis di grup WA gak muncul di Work List?",
+  "verdict": "answer",
+  "sources": [
+   "K12"
+  ],
+  "facts": [
+   [
+    "manual"
+   ],
+   [
+    "26 nov"
+   ]
+  ],
+  "forbidden": []
+ },
+ {
+  "n": 11,
+  "question": "Guru home visit perlu screen record latihan onboarding?",
+  "verdict": "answer",
+  "sources": [
+   "K15"
+  ],
+  "facts": [
+   [
+    "tidak"
+   ]
+  ],
+  "forbidden": []
+ },
+ {
+  "n": 12,
+  "question": "Guru belum isi session log sampai tanggal gajian. Terus gimana?",
+  "verdict": "answer",
+  "sources": [
+   "K16"
+  ],
+  "facts": [
+   [
+    "ditahan"
+   ]
+  ],
+  "forbidden": []
+ },
+ {
+  "n": 13,
+  "question": "Agent boleh kirim pesan follow up bebas ke orang tua murid?",
+  "verdict": "answer",
+  "sources": [
+   "K18"
+  ],
+  "facts": [
+   [
+    "tidak"
+   ],
+   [
+    "template"
+   ]
+  ],
+  "forbidden": []
+ },
+ {
+  "n": 14,
+  "question": "Berapa harga paket private 8 sesi?",
+  "verdict": "unknown",
+  "sources": [],
+  "facts": [],
+  "forbidden": []
+ },
+ {
+  "n": 15,
+  "question": "Murid pindah guru, tapi di web guru barunya murid itu gak muncul. Kenapa?",
+  "verdict": "answer",
+  "sources": [
+   "K17"
+  ],
+  "facts": [
+   [
+    "data murid"
+   ]
+  ],
+  "forbidden": []
+ },
+ {
+  "n": 16,
+  "question": "Berapa murid aktif Kak Rina sekarang?",
+  "verdict": "answer",
+  "sources": [
+   "M01",
+   "M04",
+   "M09",
+   "M12",
+   "M19",
+   "M21"
+  ],
+  "facts": [
+   [
+    "6",
+    "enam"
+   ]
+  ],
+  "forbidden": [
+   "M03",
+   "M07",
+   "M15"
+  ]
+ },
+ {
+  "n": 17,
+  "question": "Sisa sesi Budi Santoso berapa?",
+  "verdict": "ambiguous",
+  "sources": [
+   "M03",
+   "M17"
+  ],
+  "facts": [
+   [
+    "5"
+   ]
+  ],
+  "forbidden": []
+ },
+ {
+  "n": 18,
+  "question": "Cherry udah bayar les bulan Desember belum?",
+  "verdict": "ambiguous",
+  "sources": [
+   "M08",
+   "M21",
+   "P1"
+  ],
+  "facts": [],
+  "forbidden": []
+ },
+ {
+  "n": 19,
+  "question": "Nomor 0812-0000-0109 itu murid siapa?",
+  "verdict": "answer",
+  "sources": [
+   "M09"
+  ],
+  "facts": [
+   [
+    "gita"
+   ],
+   [
+    "rina"
+   ]
+  ],
+  "forbidden": []
+ },
+ {
+  "n": 20,
+  "question": "Murid mana saja yang masih aktif tapi sisa sesinya 0?",
+  "verdict": "answer",
+  "sources": [
+   "M04",
+   "M10",
+   "M14",
+   "M19"
+  ],
+  "facts": [
+   [
+    "clara"
+   ],
+   [
+    "hana"
+   ],
+   [
+    "laras"
+   ],
+   [
+    "putri"
+   ]
+  ],
+  "forbidden": [
+   "M03",
+   "M07",
+   "M11",
+   "M20"
+  ]
+ },
+ {
+  "n": 21,
+  "question": "Dimas Prakoso gurunya siapa?",
+  "verdict": "unknown",
+  "sources": [],
+  "facts": [
+   [
+    "pratama"
+   ]
+  ],
+  "forbidden": []
+ }
+]
