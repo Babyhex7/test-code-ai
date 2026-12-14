@@ -5,6 +5,8 @@ parse_json: mengambil objek JSON dari balasan model (boleh dibungkus ```).
 """
 import json
 import os
+import re
+import time
 import urllib.error
 import urllib.request
 
@@ -54,11 +56,19 @@ def chat(m, messages, tools=None, temperature=0.2):
     req = urllib.request.Request(m["base_url"].rstrip("/") + "/chat/completions",
                                  data=json.dumps(body).encode(),
                                  headers={"Content-Type": "application/json", "Authorization": f"Bearer {key or 'none'}", "User-Agent": "curl/8.0"})
-    try:
-        with urllib.request.urlopen(req, timeout=120) as r:
-            out = json.load(r)
-    except urllib.error.HTTPError as e:
-        raise SystemExit(f"HTTP {e.code} dari {m['base_url']}: {e.read().decode()[:300]}")
+    for attempt in range(6):
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                out = json.load(r)
+            break
+        except urllib.error.HTTPError as e:
+            msg = e.read().decode(errors="replace")
+            if e.code == 429 and attempt < 5:
+                m_wait = re.search(r"try again in ([0-9.]+)s", msg, re.I)
+                wait = float(m_wait.group(1)) + 1.0 if m_wait else float(e.headers.get("Retry-After") or 15)
+                time.sleep(min(wait, 60.0))
+                continue
+            raise SystemExit(f"HTTP {e.code} dari {m['base_url']}: {msg[:300]}")
     u = out.get("usage") or {}
     return out["choices"][0]["message"], u.get("prompt_tokens", 0), u.get("completion_tokens", 0)
 
