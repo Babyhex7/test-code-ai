@@ -53,7 +53,7 @@ def chat(m, messages, tools=None, temperature=0.2):
         body["tools"] = [{"type": "function", "function": t} for t in tools]
     req = urllib.request.Request(m["base_url"].rstrip("/") + "/chat/completions",
                                  data=json.dumps(body).encode(),
-                                 headers={"Content-Type": "application/json", "Authorization": f"Bearer {key or 'none'}"})
+                                 headers={"Content-Type": "application/json", "Authorization": f"Bearer {key or 'none'}", "User-Agent": "curl/8.0"})
     try:
         with urllib.request.urlopen(req, timeout=120) as r:
             out = json.load(r)
