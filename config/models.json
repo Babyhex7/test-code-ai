@@ -3,7 +3,25 @@
   "idr_per_usd": 16500,
   "temperature": 0.2,
   "models": [
-    {"name": "murah", "base_url": "https://api.groq.com/openai/v1", "api_key_env": "GROQ_API_KEY", "model": "openai/gpt-oss-20b", "price_in_per_m": 0, "price_out_per_m": 0, "list_price_in_per_m": 0, "list_price_out_per_m": 0},
-    {"name": "kuat", "base_url": "https://api.groq.com/openai/v1", "api_key_env": "GROQ_API_KEY", "model": "openai/gpt-oss-120b", "price_in_per_m": 0, "price_out_per_m": 0, "list_price_in_per_m": 0, "list_price_out_per_m": 0}
+    {
+      "name": "murah",
+      "base_url": "https://openrouter.ai/api/v1",
+      "api_key_env": "OPENROUTER_API_KEY",
+      "model": "openai/gpt-oss-20b",
+      "price_in_per_m": 0.03,
+      "price_out_per_m": 0.13,
+      "list_price_in_per_m": 0.03,
+      "list_price_out_per_m": 0.13
+    },
+    {
+      "name": "kuat",
+      "base_url": "https://openrouter.ai/api/v1",
+      "api_key_env": "OPENROUTER_API_KEY",
+      "model": "anthropic/claude-haiku-5.5",
+      "price_in_per_m": 0.1,
+      "price_out_per_m": 0.5,
+      "list_price_in_per_m": 0.1,
+      "list_price_out_per_m": 0.5
+    }
   ]
 }

@@ -26,8 +26,8 @@ def main():
     if x.cmd == "ask":
         print(json.dumps(askmod.ask(x.question, llm.get_model(cfg, x.model), cfg, x.as_of), ensure_ascii=False, indent=1))
     elif x.cmd == "eval":
-        table = evalrun.run(x.models, x.runs, x.as_of or date.today().isoformat())
-        open("results/results.md", "w", encoding="utf-8").write(table + "\n"); print(table)
+        table, records = evalrun.run(x.models, x.runs, x.as_of or date.today().isoformat())
+        evalrun.write_reports(table, records); print(table)
     elif x.cmd == "ingest-chat":
         show(update.ingest(x.file, llm.get_model(cfg, x.model), cfg))
     elif x.cmd == "proposals":

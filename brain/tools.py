@@ -97,9 +97,9 @@ TOOL_SPECS = [
     {"name": "find_student", "description": "Cari murid berdasar nama atau nomor WA. Bisa mengembalikan found, ambiguous (banyak kandidat), atau not_found (+ nama mirip).",
      "parameters": {"type": "object", "properties": {"query": {"type": "string"}}, "required": ["query"]}},
     {"name": "list_students", "description": "Daftar dan jumlah murid dengan filter. teacher: Kak Rina|Kak Yosua|Kak Mega. status: aktif|cuti|nonaktif. sessions_left: angka.",
-     "parameters": {"type": "object", "properties": {"teacher": {"type": "string"}, "status": {"type": "string"}, "sessions_left": {"type": "integer"}}}},
+     "parameters": {"type": "object", "properties": {"teacher": {"type": ["string", "null"]}, "status": {"type": ["string", "null"]}, "sessions_left": {"type": ["integer", "null"]}}}},
     {"name": "find_payments", "description": "Cari pembayaran (semua jika query kosong) beserta kandidat murid dan alasannya. query = kata di berita/pengirim, mis. nama.",
-     "parameters": {"type": "object", "properties": {"query": {"type": "string"}}}},
+     "parameters": {"type": "object", "properties": {"query": {"type": ["string", "null"]}}}},
 ]
 
 

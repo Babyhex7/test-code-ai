@@ -24,6 +24,7 @@ ATURAN:
 %s"""
 
 
+
 # Tanya satu pertanyaan ke model; jalankan tool yang diminta sampai ada jawaban akhir (JSON).
 def ask(question, model, cfg, as_of=None, data=None, rules_data=None, max_rounds=6):
     as_of = as_of or date.today().isoformat()

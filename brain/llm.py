@@ -50,7 +50,8 @@ def chat(m, messages, tools=None, temperature=0.2):
     key = os.environ.get(m["api_key_env"])
     if not key and "localhost" not in m["base_url"]:
         raise SystemExit(f"env {m['api_key_env']} belum di-set")
-    body = {"model": m["model"], "messages": messages, "temperature": temperature}
+    # max_tokens dibatasi: tanpa ini OpenRouter menahan saldo untuk jawaban terpanjang (error 402 di key berkredit kecil).
+    body = {"model": m["model"], "messages": messages, "temperature": temperature, "max_tokens": 2048}
     if tools:
         body["tools"] = [{"type": "function", "function": t} for t in tools]
     req = urllib.request.Request(m["base_url"].rstrip("/") + "/chat/completions",
